@@ -46,8 +46,8 @@
 @media(max-width:600px){.gate-dialog{width:88vw;max-height:70vh}.gate-card{padding:28px 20px 20px}.gate-card h2{font-size:20px}}
 
 /* Homepage hero photo background */
-.hero{position:relative;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background-image:linear-gradient(90deg,rgba(245,240,232,.17) 0%,rgba(245,240,232,.13) 34%,rgba(245,240,232,.06) 62%,rgba(245,240,232,0) 100%),url("media/home-background.JPG");background-size:cover;background-position:center 56%;}
-@media(max-width:700px){.hero{min-height:100svh;background-image:linear-gradient(90deg,rgba(245,240,232,.17) 0%,rgba(245,240,232,.13) 34%,rgba(245,240,232,.06) 62%,rgba(245,240,232,0) 100%),url("media/home-background.JPG");background-position:58% center;}}
+.hero{position:relative;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background-image:linear-gradient(90deg,rgba(245,240,232,.17) 0%,rgba(245,240,232,.13) 34%,rgba(245,240,232,.06) 62%,rgba(245,240,232,0) 100%),url("media/home-background-optimized.jpg?v=2");background-size:cover;background-position:center 56%;}
+@media(max-width:700px){.hero{min-height:100svh;background-image:linear-gradient(90deg,rgba(245,240,232,.17) 0%,rgba(245,240,232,.13) 34%,rgba(245,240,232,.06) 62%,rgba(245,240,232,0) 100%),url("media/home-background-optimized.jpg?v=2");background-position:58% center;}}
 
 /* Hero contrast requested by the user */
 .hero small{color:#171916}

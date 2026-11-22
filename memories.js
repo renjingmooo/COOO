@@ -7,53 +7,53 @@ window.MEMORIES = [
  {kind:'together',id:'philadelphia-2026',title:'',place:'🇺🇸 费城',date:'2026-12-29',dateEnd:'2026-12-30',planned:true,cover:'media/trip-placeholder.svg',story:'行程已标记，照片和视频可以之后添加。',media:[]},
  {kind:'together',id:'new-york-2026',title:'',place:'🇺🇸 纽约',date:'2026-10-26',dateEnd:'2026-10-29',planned:true,cover:'media/trip-placeholder.svg',story:'行程已标记，照片和视频可以之后添加。',media:[]},
  {kind:'together',id:'boston-2026',title:'',place:'🇺🇸 波士顿',date:'2026-10-24',dateEnd:'2026-10-26',planned:true,cover:'media/trip-placeholder.svg',story:'行程已标记，照片和视频可以之后添加。',media:[]},
- {kind:'together',category:'daily',id:'beijing-26-summer',title:'26夏',place:'🇨🇳 北京/沈阳',date:'2026-07-01',hideDate:true,cover:'media/COOO/2026Summer/4.jpg',story:'',media:[
-  {type:'image',src:'media/COOO/2026Summer/1.jpeg'},
-  {type:'image',src:'media/COOO/2026Summer/2.jpeg'},
-  {type:'image',src:'media/COOO/2026Summer/3.jpeg'},
-  {type:'image',src:'media/COOO/2026Summer/4.jpg'},
-  {type:'image',src:'media/COOO/2026Summer/5.jpeg'}
+ {kind:'together',category:'daily',id:'beijing-26-summer',title:'26夏',place:'🇨🇳 北京/沈阳',date:'2026-07-01',hideDate:true,cover:'media/optimized/cards/bd7933e37270.jpg?v=2',story:'',media:[
+  {type:'image',src:'media/optimized/gallery/ae78b8a50af5.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/a2a31ca6d91f.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/e5b6dfd3cce8.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/bd7933e37270.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/a518950477d7.jpg?v=2'}
  ]},
- {kind:'solo',id:'sydney-solo',title:'',place:'🇦🇺 悉尼',hideDate:true,cover:'media/CO/悉尼/R0001130.JPG',story:'',media:[
-  {type:'image',src:'media/CO/悉尼/4388fc773e4fb833299345ca32661981.jpg'},
-  {type:'image',src:'media/CO/悉尼/R0000434.JPG'},
-  {type:'image',src:'media/CO/悉尼/R0001130.JPG'},
-  {type:'image',src:'media/CO/悉尼/R0001134.JPG'},
-  {type:'image',src:'media/CO/悉尼/R0001135.JPG'},
-  {type:'image',src:'media/CO/悉尼/c64053fad9d48555bd7afa2b65fe229c.jpg'},
-  {type:'image',src:'media/CO/悉尼/f9b9e602cb25ad80903ea27056a0249d.jpg'}
+ {kind:'solo',id:'sydney-solo',title:'',place:'🇦🇺 悉尼',hideDate:true,cover:'media/optimized/cards/ec0c53d05395.jpg?v=2',story:'',media:[
+  {type:'image',src:'media/optimized/gallery/70494effd3e7.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/395b4aa702ed.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/ec0c53d05395.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/adaf76bb28b8.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/f94a005cfd6c.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/cb5809c7f09b.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/373d9455f19f.jpg?v=2'}
  ]},
- {kind:'solo',id:'kiama-solo',title:'',place:'🇦🇺 Kiama',hideDate:true,cover:'media/CO/Kiama/R0000697.JPG',story:'',media:[
-  {type:'image',src:'media/CO/Kiama/IMG_4771.JPG'},
-  {type:'image',src:'media/CO/Kiama/R0000692.JPG'},
-  {type:'image',src:'media/CO/Kiama/R0000696.JPG'},
-  {type:'image',src:'media/CO/Kiama/R0000697.JPG'}
+ {kind:'solo',id:'kiama-solo',title:'',place:'🇦🇺 Kiama',hideDate:true,cover:'media/optimized/cards/42423cffed3a.jpg?v=2',story:'',media:[
+  {type:'image',src:'media/optimized/gallery/cf024f86adb2.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/84c2849543a6.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/b07435ed8719.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/42423cffed3a.jpg?v=2'}
  ]},
- {kind:'solo',id:'hong-kong-singapore-solo',title:'',place:'🇭🇰 香港 / 🇸🇬 新加坡',hideDate:true,cover:'media/CO/港新/R0001084.JPG',story:'',media:[
-  {type:'image',src:'media/CO/港新/R0001040.JPG'},
-  {type:'image',src:'media/CO/港新/R0001064.JPG'},
-  {type:'image',src:'media/CO/港新/R0001075.JPG'},
-  {type:'image',src:'media/CO/港新/R0001077.JPG'},
-  {type:'image',src:'media/CO/港新/R0001084.JPG'},
-  {type:'image',src:'media/CO/港新/R0001090.JPG'}
+ {kind:'solo',id:'hong-kong-singapore-solo',title:'',place:'🇭🇰 香港 / 🇸🇬 新加坡',hideDate:true,cover:'media/optimized/cards/3a0f57f8bd09.jpg?v=2',story:'',media:[
+  {type:'image',src:'media/optimized/gallery/1d5adfdc19dc.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/348e10f6cdfb.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/e04e386f2e6c.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/f14e4034bd41.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/3a0f57f8bd09.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/9612fef392a9.jpg?v=2'}
  ]},
- {kind:'solo',id:'taiwan-solo',title:'',place:'🇹🇼 台湾',hideDate:true,cover:'media/CO/台湾/IMG_2182.jpeg',story:'',media:[
-  {type:'image',src:'media/CO/台湾/IMG_1831.jpeg'},
-  {type:'image',src:'media/CO/台湾/IMG_2172.jpeg'},
-  {type:'image',src:'media/CO/台湾/IMG_2182.jpeg'},
-  {type:'image',src:'media/CO/台湾/IMG_2252.jpeg'},
-  {type:'image',src:'media/CO/台湾/IMG_2254.jpeg'},
-  {type:'image',src:'media/CO/台湾/IMG_2460.jpeg'}
+ {kind:'solo',id:'taiwan-solo',title:'',place:'🇹🇼 台湾',hideDate:true,cover:'media/optimized/cards/7e0c7c9f8a1a.jpg?v=2',story:'',media:[
+  {type:'image',src:'media/optimized/gallery/097f2611c306.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/d129d43e6f0d.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/7e0c7c9f8a1a.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/a2b0e81d39f5.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/8a5ee33f588f.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/5b22e321fa6b.jpg?v=2'}
  ]},
- {kind:'solo',id:'melbourne-solo',title:'',place:'🇦🇺 墨尔本',hideDate:true,cover:'media/CO/墨尔本/R0000344.JPG',story:'',media:[
-  {type:'image',src:'media/CO/墨尔本/R0000102.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000218.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000294.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000298.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000344.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000380.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000950.JPG'},
-  {type:'image',src:'media/CO/墨尔本/R0000983.JPG'}
+ {kind:'solo',id:'melbourne-solo',title:'',place:'🇦🇺 墨尔本',hideDate:true,cover:'media/optimized/cards/430d71dd0fa6.jpg?v=2',story:'',media:[
+  {type:'image',src:'media/optimized/gallery/f12f42b40f0f.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/6a05b61a61a6.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/439757f635f4.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/107268428449.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/430d71dd0fa6.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/1ed402d7b227.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/8813ed85b234.jpg?v=2'},
+  {type:'image',src:'media/optimized/gallery/3b07aa1a74e3.jpg?v=2'}
  ]}
 ];
 

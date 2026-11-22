@@ -1,43 +1,31 @@
-沿途 · 公开相册 + 鹦鹉暗号小窝
+COOO 网站
+=========
 
-网站有两部分：
-1. 首页公开相册：朋友拿到网址即可浏览。
-2. 首页的鹦鹉是隐藏入口。单击即可进入；输入正确答案后进入小窝。
+网站有公开相册和小窝两部分。公开照片跟网页一起由 GitHub Pages 发布；小窝照片和视频放在独立的 Cloudflare 私有 R2 bucket，GitHub 仓库里不放这些素材。
 
-暗号弹窗
-题目：🦜小鸟叫什么？
-暗号就是唯一的进入条件，不需要邮箱或账号密码。正确答案由 Supabase Edge Function 在服务端验证，网页前端不会保存答案。不要把正确答案写在 README、公开网页或代码文件里。知道答案的人也能进入；如果担心别人猜到，可以之后换成更长、更私密的答案。
+目前迁移状态
+------------
+Cloudflare Worker/R2 的替代代码在 cloudflare 文件夹。按 cloudflare/README.txt 设置 Cloudflare，再运行迁移程序，把 Supabase 相册复制过去。新旧方案并行验证前，不要删除 Supabase 数据。
 
-本地预览
-双击 index.html 预览公开相册。小窝功能需要先配置 Supabase；配置前，弹窗会提示尚未连接。
+文件夹和主要文件
+----------------
+index.html：首页结构。
+style.css：整体样式。
+app.js：首页交互和相册弹窗。
+memories.js：公开相册卡片的数据。
+media/：公开网站需要的图片和图标。不要把小窝素材放这里。
+nest.html、nest.css、private.js：小窝展示页面。
+gate.js、nest-entry.js：小鸟入口和暗号弹窗。
+private-config.js：Cloudflare Worker 的公开网址，不放暗号或密钥。
+cloudflare/worker/：Cloudflare Worker 源码与部署配置。
+cloudflare/migrate-supabase.mjs：从当前 Supabase 小窝复制到 Cloudflare R2 的迁移工具。
+cloudflare/private-data/：迁移工具下载的临时副本和私有清单；已加入 .gitignore，不要上传到 GitHub。
+supabase/：现有 Supabase Edge Function 源码，迁移完成前保留作备份。
 
-添加公开照片和视频
-公开旅行数据在 memories.js，页面行为在 app.js。公开媒体放在 media 文件夹。nest-bird-rest.png 是鹦鹉默认状态，nest-bird-wave.png 是悬停状态。私密文件不要放在 media 文件夹。
+更新网站
+--------
+编辑后确认网页在本地看起来正常，再运行 git status 检查变更。不要提交 cloudflare/private-data、暗号、token secret、Cloudflare API token 或 service_role key。网页源码和 Cloudflare Worker 分别部署；Worker 按 cloudflare/README.txt 操作。
 
-启用小窝（Supabase）
-1. 创建 Supabase 项目。
-2. 在 Storage 创建名为 private-album 的 bucket，访问类型保持 Private。
-3. 打开 SQL Editor，运行 supabase-setup.sql。
-4. 打开 Edge Function Secrets，新增 ALBUM_PASSPHRASE，并把暗号答案作为 secret 的值。不要把答案写在 README、网页代码或 GitHub 仓库里。
-5. 在 private-config.js 填入 Project URL 和 publishable/anon key。不要填 service_role/secret key。
-6. 安装 Supabase CLI 并登录，然后在项目目录运行：
-   supabase login
-   supabase link --project-ref 你的项目编号
-   supabase functions deploy unlock-album
-7. function 部署后，单击首页鹦鹉，输入你设置的暗号确认可以进入。
-
-添加私密照片和视频（以后需要时再做）
-1. 把文件上传到 Supabase Storage 的 private-album bucket，不要传到公开 media 文件夹。
-2. 在 Supabase 的 private_memories 表新增旅行记录。media 字段是 JSON 数组，文件 path 填 bucket 内路径，例如：
-   [{"path":"2026/kyoto.jpg","type":"image","caption":"只留给我们的照片"},{"path":"2026/walk.mp4","type":"video","caption":"散步片段"}]
-3. 退出后重新回答暗号进入。系统会为媒体生成 15 分钟有效的临时链接；过期后重新答暗号即可刷新。
-
-安全和日志
-正确答案是唯一的入口条件，不需要两个账号。它是三字答案，如果有人知道或猜到答案，也能打开小窝；需要时可以改成更长的私密暗号。密钥和答案由 Supabase Edge Function 服务端读取，服务端密钥绝不能放入网页。
-网站代码不主动记录访客 IP，但 Vercel、Supabase 等托管平台仍可能处理请求数据或生成日志。Supabase Edge Function 的调用也会产生平台日志与指标；部署前请查看平台最新的日志保留和隐私设置。
-Vercel 隐私声明：https://vercel.com/legal/privacy-notice
-Vercel 日志文档：https://vercel.com/docs/logs
-Supabase Function Secrets：https://supabase.com/docs/guides/functions/secrets
-
-公开范围提醒
-公开相册网址可以被转发，公开照片和视频也可能被保存或直接访问。上传前确认照片中的人同意公开，保留原始文件备份。
+隐私说明
+--------
+R2 bucket 应保持私有，Worker 只在验证暗号后发放 15 分钟访问令牌。解锁后浏览器必须取得照片/视频才能展示，因此知道暗号的人仍然可以保存媒体；这降低的是被无意发现的机会，不是防止已获准访客复制。请保留本地原始文件备份。

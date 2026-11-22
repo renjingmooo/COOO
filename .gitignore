@@ -5,3 +5,5 @@
 supabase/.temp/
 node_modules/
 media/private/
+cloudflare/private-data/
+**/.wrangler/

@@ -1,5 +1,4 @@
-/* Supabase 项目公开客户端配置。这里只填 URL 和 publishable/anon key。 */
+/* Cloudflare Worker 的公开网址。部署 Worker 后替换下面的占位文字。 */
 window.PRIVATE_ALBUM_CONFIG = {
-  url: "https://jsibokruztczofnatgqy.supabase.co",
-  anonKey: "sb_publishable_95ekX_SCl4A-TQNLp0-H7w_0Gt1F_Q2"
+  workerUrl: "https://cooo-private-album.coco-nest.workers.dev"
 };
