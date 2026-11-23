@@ -76,7 +76,10 @@
 @media(max-width:700px){.home-page .hero .nest-teaser{right:8%;bottom:14%;transform:translate(-32px,-16px)}.home-page .hero .nest-bird-disc{width:96px;height:96px}.home-page .hero .nest-bird-disc img{width:76px;height:102px}}
 
 /* 世界地图：位于个人旅程与页尾之间 */
-.world-map-section{padding:78px 5vw 86px;background:#eee8df}.world-map-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.world-map-heading h2{font:500 30px var(--serif);margin:0}.world-map-heading p{margin:0;color:var(--muted);font:12px/1.8 var(--serif)}.world-map-frame{position:relative;max-width:1500px;margin:auto;padding:24px 18px 16px;border-radius:4px;background:#f8f5ed}.map-canvas{position:relative;width:100%;aspect-ratio:2/1}.map-canvas .world-map-art,.map-canvas #world-map{position:absolute;inset:0;display:block;width:100%;height:100%}.map-canvas #world-map{overflow:visible}.world-map-heading h2{font:700 40px/1 "Zuume Cut",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em}.map-marker{cursor:pointer;outline:none}.map-marker-hit{fill:transparent;stroke:none;pointer-events:all}.map-marker.is-solo .map-dot{fill:#275F3E}.map-marker.is-together .map-dot{fill:#db9b34}.map-dot{fill:#275F3E;stroke:#f8f5ed;stroke-width:.7;filter:drop-shadow(0 1px 2px #29302666);transform-box:fill-box;transform-origin:center;transition:transform .16s ease}.map-marker:hover .map-dot,.map-marker:focus-visible .map-dot{transform:scale(1.5)}.map-place-bubble{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 12px));max-width:min(220px,70vw);padding:9px 14px;border:1px solid #dce3d7;border-radius:16px 16px 16px 5px;background:#fffef9;color:#294735;font:500 13px/1.2 var(--sans);white-space:nowrap;box-shadow:0 6px 20px #26332426;pointer-events:none}.map-place-bubble:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-5px;width:9px;height:9px;background:#fffef9;border-right:1px solid #dce3d7;border-bottom:1px solid #dce3d7;transform:rotate(45deg)}.map-empty{margin:8px 0 0;text-align:center;color:var(--muted);font-size:11px}.map-empty[hidden]{display:none}@media(max-width:700px){.world-map-section{padding:58px 7vw 64px}.world-map-heading{align-items:start;gap:16px}.world-map-heading h2{font-size:25px}.world-map-heading p{text-align:right;font-size:10px}.world-map-frame{padding:18px 10px 12px}.world-map-heading h2{font-size:34px}.map-marker text{font-size:16px}}
+.world-map-section{padding:78px 5vw 86px;background:#eee8df}.world-map-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.world-map-heading h2{font:500 30px var(--serif);margin:0}.world-map-heading p{margin:0;color:var(--muted);font:12px/1.8 var(--serif)}.world-map-frame{position:relative;max-width:1500px;margin:auto;padding:24px 18px 16px;border-radius:4px;background:#f8f5ed}.map-canvas{position:relative;width:100%;aspect-ratio:2/1}.map-canvas .world-map-art,.map-canvas #world-map{position:absolute;inset:0;display:block;width:100%;height:100%}.map-canvas #world-map{overflow:visible}.world-map-heading h2{font:700 40px/1 "Zuume Cut",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em}.map-marker{cursor:pointer;outline:none}.map-marker-hit{fill:#000;fill-opacity:0;stroke:none;pointer-events:all}.map-marker.is-solo .map-dot{fill:#275F3E}.map-marker.is-together .map-dot{fill:#db9b34}.map-dot{fill:#275F3E;stroke:#f8f5ed;stroke-width:.7;filter:drop-shadow(0 1px 2px #29302666);transform-box:fill-box;transform-origin:center;transition:transform .16s ease}.map-marker:hover .map-dot,.map-marker:focus-visible .map-dot{transform:scale(1.5)}.map-place-bubble{position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;transform:translate(-50%,calc(-100% - 12px));box-sizing:border-box;width:max-content;max-width:min(220px,calc(100% - 16px));padding:9px 14px;border:1px solid #dce3d7;border-radius:16px 16px 16px 5px;background:#fffef9;color:#294735;font:500 13px/1.2 var(--sans);white-space:normal;overflow-wrap:anywhere;box-shadow:0 6px 20px #26332426;pointer-events:none}
+.map-place-bubble[hidden]{display:none}
+.map-data-credit{margin:10px 0 0;text-align:right;color:#85877d;font:11px/1.5 var(--sans)}.map-data-credit a{color:inherit;text-underline-offset:2px}
+.map-place-action{color:#78836e;font:400 10px/1.2 var(--sans)}.map-place-bubble:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-5px;width:9px;height:9px;background:#fffef9;border-right:1px solid #dce3d7;border-bottom:1px solid #dce3d7;transform:rotate(45deg)}.map-empty{margin:8px 0 0;text-align:center;color:var(--muted);font-size:11px}.map-empty[hidden]{display:none}@media(max-width:700px){.world-map-section{padding:58px 7vw 64px}.world-map-heading{align-items:start;gap:16px}.world-map-heading h2{font-size:25px}.world-map-heading p{text-align:right;font-size:10px}.world-map-frame{padding:18px 10px 12px}.world-map-heading h2{font-size:34px}.map-marker text{font-size:16px}}
 
 /* Footprint 地图颜色图例，沿用 COOO 字体 */
 .map-legend{display:flex;align-items:center;gap:22px;padding-bottom:4px}.map-legend span{display:inline-flex;align-items:center;gap:8px}.map-legend b{font:700 18px/1 "Zuume Cut",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em;color:var(--ink)}.map-legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.map-legend-together{background:#db9b34}.map-legend-solo{background:#275F3E}@media(max-width:700px){.world-map-heading{flex-wrap:wrap}.map-legend{gap:14px}.map-legend b{font-size:16px}.map-legend-dot{width:8px;height:8px}}
@@ -108,10 +111,16 @@
 .journey-card.is-solo .journey-kind{border-color:#b8c9b5;background:#edf2e9;color:#275f3e}
 
 /* 年份筛选与旅记/日常筛选分组 */
-#filters{align-items:center;column-gap:10px;row-gap:9px}
+#filters{display:flex;align-items:center;column-gap:10px;row-gap:9px}
 .trip-filter-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .trip-filter-divider{color:#aaa99c;font-size:14px;line-height:1}
-@media(max-width:700px){#filters{column-gap:8px}.trip-filter-group{gap:6px}}
+.filter-select-wrap{position:relative;display:inline-flex;align-items:center}
+.filter-select{appearance:none;width:auto;min-width:0;padding:8px 28px 8px 14px;border:1px solid #d4ccbf;border-radius:24px;background:transparent;color:var(--muted);font:inherit;line-height:1.2;cursor:pointer}
+.filter-select-wrap.active .filter-select{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.filter-select-wrap.active .filter-select-chevron{color:var(--paper)}
+.filter-select:focus-visible{outline:2px solid #9aa58d;outline-offset:3px}
+.filter-select-chevron{position:absolute;right:16px;top:50%;transform:translateY(-55%);color:#77776f;font-size:16px;line-height:1;pointer-events:none}
+@media(max-width:700px){#filters{column-gap:8px}}
 
 /* 顶部胶囊式栏目导航 */
 .home-page>header{position:absolute;top:0;left:0;right:0;z-index:20;margin-bottom:0;border-bottom:0;background:rgba(245,240,232,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.home-page>header::after{height:18px;background:linear-gradient(to bottom,rgba(245,240,232,.16),rgba(245,240,232,0))}
@@ -154,12 +163,10 @@
 .map-viewport:focus-visible{box-shadow:inset 0 0 0 2px #275f3e}
 .map-viewport.is-dragging{cursor:grabbing}
 .map-world{position:absolute;top:0;left:0;aspect-ratio:2/1}
-.map-world .world-map-art{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
-.map-world .admin-region-layer{opacity:0;transition:opacity .22s ease}
-.map-world.show-admin-regions .admin-region-layer{opacity:1}
+.map-world .world-map-art{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;pointer-events:auto}
 .map-marker-layer{position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
 .map-marker-layer .map-marker{pointer-events:all}
-.map-marker-layer .map-marker-hit{r:13;fill:transparent;stroke:none;pointer-events:all}
+.map-marker-layer .map-marker-hit{r:13;fill:#000;fill-opacity:0;stroke:none;pointer-events:all}
 .map-marker-layer .map-dot{r:3.2;stroke-width:1;vector-effect:non-scaling-stroke}
 .map-place-bubble{z-index:4}
 .footprint-page footer{flex:0 0 auto}
@@ -177,3 +184,22 @@
 @media(max-width:390px){
   .footprint-page .world-map-heading{align-items:flex-start;flex-direction:column}
 }
+
+#world-map #map-markers{opacity:0;pointer-events:none;transition:opacity .2s ease}#world-map.show-map-markers #map-markers{opacity:1;pointer-events:auto}
+
+.map-legend-region{display:inline-block;width:15px;height:10px;border:1px solid #aaa98f;border-radius:2px;box-sizing:border-box}.map-legend-region-solo{background:#A9C9B1}.map-legend-region-together{background:#E8C76F}
+
+
+.map-world .deferred-core-admin1-layer{opacity:0;transition:opacity .22s ease}.map-world.show-core-admin1 .deferred-core-admin1-layer{opacity:1}
+
+/* 放大地点相册详情窗，让照片成为主视觉，左侧留作简短随记。 */
+#detail{width:min(1200px,calc(100vw - 80px));height:min(960px,calc(100vh - 48px));max-height:calc(100vh - 48px);overflow:hidden}
+#detail .detail-layout{height:100%;min-height:0;grid-template-columns:170px minmax(0,1fr);gap:34px;padding:58px 38px 30px}
+#detail .detail-copy{padding:22px 0 0 10px}
+#detail .detail-intro{min-height:190px;font-size:14px;line-height:2}
+#detail .detail-viewer{height:100%;min-height:0;grid-template-columns:46px minmax(0,1fr) 46px}
+#detail .detail-stage img,#detail .detail-stage video{max-height:calc(100vh - 150px);max-width:100%}
+@media(max-width:700px){#detail{width:calc(100vw - 24px);height:calc(100vh - 24px);max-height:calc(100vh - 24px)}#detail .detail-layout{height:100%;min-height:0;grid-template-columns:minmax(130px,.38fr) minmax(0,1fr);gap:12px;padding:52px 14px 16px}#detail .detail-copy{padding:10px 0 0 4px}#detail .detail-intro{min-height:120px;font-size:12px}#detail .detail-viewer{height:100%;min-height:0;grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}#detail .detail-stage img,#detail .detail-stage video{max-height:calc(100vh - 110px)}}
+@media(max-width:520px){#detail .detail-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:4px;padding:48px 14px 14px}#detail .detail-copy{padding:8px 4px 0}#detail .detail-intro{min-height:48px;margin-top:8px}#detail .detail-viewer{height:100%;min-height:0;grid-template-columns:34px minmax(0,1fr) 34px}#detail .detail-stage img,#detail .detail-stage video{max-height:calc(100vh - 240px)}}
+
+.zine-page .about-main h1{font:700 clamp(48px,7vw,78px)/1 "Zuume Cut",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em}

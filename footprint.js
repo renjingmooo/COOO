@@ -17,13 +17,24 @@ const wrappedWorlds = [-2, -1, 1, 2].map(offset => {
 const canvas = document.querySelector('.map-canvas');
 const places = window.MAP_PLACES || [];
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+let restoreState = null;
+const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+const returningFromAlbum = sessionStorage.getItem('returnToFootprint') === '1' && navigationType === 'back_forward';
+if (returningFromAlbum) {
+  try { restoreState = JSON.parse(sessionStorage.getItem('footprintReturnState') || 'null'); } catch {}
+} else {
+  sessionStorage.removeItem('footprintReturnState');
+  sessionStorage.removeItem('returnToFootprint');
+}
 
 layer.innerHTML = places.map(place => {
   const [longitude, latitude] = place.coordinates;
   const x = ((((Number(longitude) - 160 + 180) % 360 + 360) % 360) / 360 * 1000).toFixed(2);
   const y = ((90 - Number(latitude)) / 180 * 500).toFixed(2);
   const name = escapeHTML(place.name || place.place || '旅行地点');
-  return [-2, -1, 0, 1, 2].map(copy => `<g class="map-marker ${place.type === 'together' ? 'is-together' : 'is-solo'} ${copy ? 'is-wrap-copy' : ''}" tabindex="${copy ? '-1' : '0'}" ${copy ? 'aria-hidden="true"' : 'role="button" aria-label="显示' + name + '"'} data-copy="${copy}" data-name="${name}" data-x="${x}" data-y="${y}"><circle class="map-marker-hit" r="13"/><circle class="map-dot" r="3.2"/></g>`).join('');
+  const albumId = escapeHTML(place.albumId || '');
+  const label = place.albumId ? `${name}，点击打开相册` : `显示${name}`;
+  return [-2, -1, 0, 1, 2].map(copy => `<g class="map-marker ${place.type === 'together' ? 'is-together' : 'is-solo'} ${place.albumId ? 'has-album' : ''} ${copy ? 'is-wrap-copy' : ''}" tabindex="${copy ? '-1' : '0'}" ${copy ? 'aria-hidden="true"' : 'role="button" aria-label="' + label + '"'} data-copy="${copy}" data-name="${name}" data-album-id="${albumId}" data-x="${x}" data-y="${y}"><circle class="map-marker-hit" r="13" fill="#000" fill-opacity="0"/><circle class="map-dot" r="3.2"/></g>`).join('');
 }).join('');
 empty.hidden = places.length > 0;
 
@@ -56,9 +67,21 @@ function updateMarkerPositions() {
 }
 function positionBubble() {
   if (!activeMarker || bubble.hidden) return;
-  const markerRect = activeMarker.getBoundingClientRect(), canvasRect = canvas.getBoundingClientRect();
+  const canvasRect = canvas.getBoundingClientRect();
+  const markerRect = activeMarker.getBoundingClientRect();
   bubble.style.left = `${markerRect.left + markerRect.width / 2 - canvasRect.left}px`;
   bubble.style.top = `${markerRect.top + markerRect.height / 2 - canvasRect.top}px`;
+  const margin = 8;
+  const bubbleRect = bubble.getBoundingClientRect();
+  let dx = 0, dy = 0;
+  if (bubbleRect.left < canvasRect.left + margin) dx = canvasRect.left + margin - bubbleRect.left;
+  else if (bubbleRect.right > canvasRect.right - margin) dx = canvasRect.right - margin - bubbleRect.right;
+  if (bubbleRect.top < canvasRect.top + margin) dy = canvasRect.top + margin - bubbleRect.top;
+  else if (bubbleRect.bottom > canvasRect.bottom - margin) dy = canvasRect.bottom - margin - bubbleRect.bottom;
+  if (dx || dy) {
+    bubble.style.left = `${(parseFloat(bubble.style.left) || 0) + dx}px`;
+    bubble.style.top = `${(parseFloat(bubble.style.top) || 0) + dy}px`;
+  }
 }
 function renderTransform() {
   limitTranslation();
@@ -69,9 +92,24 @@ function renderTransform() {
     element.setAttribute('transform', `translate(${offset * 1000 * scale} 0)`);
   }
   worldTransform.querySelector('#world-land')?.setAttribute('stroke-width', String(.72 / scale));
+  // Filled visited areas are transformed with the map too, so scale their
+  // outline widths inversely just like the underlying country boundaries.
+  worldTransform.querySelector('#visited-country-fills')?.setAttribute('stroke-width', String(.72 / scale));
+  worldTransform.querySelector('#visited-admin1-fills')?.setAttribute('stroke-width', String(.68 / scale));
   worldTransform.querySelector('#china-provinces')?.setAttribute('stroke-width', String(.68 / scale));
   worldTransform.querySelector('#australia-states')?.setAttribute('stroke-width', String(.68 / scale));
-  world.classList.toggle('show-admin-regions', scale >= 2.2);
+  const showCoreAdmin1 = scale >= 2;
+  world.classList.toggle('show-core-admin1', showCoreAdmin1);
+  for (const id of ['#china-provinces', '#australia-states', '#core-admin1']) {
+    worldTransform.querySelector(id)?.setAttribute('opacity', showCoreAdmin1 ? '1' : '0');
+  }
+  const showMapMarkers = scale >= 2;
+  markerSvg.classList.toggle('show-map-markers', showMapMarkers);
+  if (!showMapMarkers && activeMarker) hideBubble();
+  for (const marker of layer.querySelectorAll('.map-marker[data-copy="0"]')) {
+    const tabIndex = showMapMarkers ? 0 : -1;
+    if (marker.tabIndex !== tabIndex) marker.tabIndex = tabIndex;
+  }
   updateMarkerPositions();
   positionBubble();
 }
@@ -88,13 +126,26 @@ function fitScene() {
   markerSvg.setAttribute('height', String(viewport.clientHeight));
   markerSvg.setAttribute('viewBox', `0 0 ${viewport.clientWidth} ${viewport.clientHeight}`);
   if (!initialized) {
-    const mobileFit = viewport.clientHeight / sceneHeight;
-    scale = clamp(Math.max(minScale, mobileFit), minScale, 1.42);
-    translateX = (viewport.clientWidth - sceneWidth * scale) / 2;
-    translateY = (viewport.clientHeight - sceneHeight * scale) / 2;
+    if (restoreState) {
+      scale = clamp(Number(restoreState.scale) || 1, minScale, maxScale);
+      translateX = (Number(restoreState.xRatio) || 0) * sceneWidth;
+      translateY = (Number(restoreState.yRatio) || 0) * sceneHeight;
+    } else {
+      const mobileFit = viewport.clientHeight / sceneHeight;
+      scale = clamp(Math.max(minScale, mobileFit), minScale, 1.42);
+      translateX = (viewport.clientWidth - sceneWidth * scale) / 2;
+      translateY = (viewport.clientHeight - sceneHeight * scale) / 2;
+    }
     initialized = true;
   }
   renderTransform();
+  if (restoreState) {
+    const marker = [...layer.querySelectorAll('.map-marker')].find(item => item.dataset.copy === '0' && item.dataset.name === restoreState.name);
+    if (marker && scale >= 2) updateBubble(marker);
+    restoreState = null;
+    sessionStorage.removeItem('footprintReturnState');
+    sessionStorage.removeItem('returnToFootprint');
+  }
 }
 function zoomAt(nextScale, point) {
   const next = clamp(nextScale, minScale, maxScale);
@@ -105,10 +156,39 @@ function zoomAt(nextScale, point) {
   renderTransform();
 }
 function updateBubble(marker) {
+  if (scale < 2) return;
   activeMarker = marker;
-  bubble.textContent = marker.dataset.name;
+  bubble.innerHTML = `<span>${escapeHTML(marker.dataset.name)}</span>${marker.dataset.albumId ? '<small class="map-place-action">点击圆点打开相册</small>' : ''}`;
   bubble.hidden = false;
   positionBubble();
+}
+function hideBubble() {
+  bubble.hidden = true;
+  activeMarker = null;
+}
+function restoreReturnMarker() {
+  if (sessionStorage.getItem('returnToFootprint') !== '1') return;
+  let saved;
+  try { saved = JSON.parse(sessionStorage.getItem('footprintReturnState') || 'null'); } catch {}
+  const marker = [...layer.querySelectorAll('.map-marker')].find(item => item.dataset.copy === '0' && item.dataset.name === saved?.name);
+  if (marker && scale >= 2) updateBubble(marker);
+  sessionStorage.removeItem('footprintReturnState');
+  sessionStorage.removeItem('returnToFootprint');
+}
+function openAlbum(marker) {
+  if (scale < 2) return;
+  if (!marker.dataset.albumId) {
+    updateBubble(marker);
+    return;
+  }
+  sessionStorage.setItem('footprintReturnState', JSON.stringify({
+    scale,
+    xRatio: translateX / sceneWidth,
+    yRatio: translateY / sceneHeight,
+    name: marker.dataset.name,
+  }));
+  sessionStorage.setItem('returnToFootprint', '1');
+  window.location.href = `index.html#album=${encodeURIComponent(marker.dataset.albumId)}`;
 }
 
 viewport.addEventListener('wheel', event => {
@@ -195,22 +275,29 @@ viewport.addEventListener('click', event => {
 }, true);
 
 layer.querySelectorAll('.map-marker').forEach(marker => {
-  marker.addEventListener('click', event => { event.stopPropagation(); updateBubble(marker); });
+  marker.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') updateBubble(marker);
+  });
+  marker.addEventListener('pointerleave', event => {
+    if ((event.pointerType === 'mouse' || event.pointerType === 'pen') && activeMarker === marker) hideBubble();
+  });
+  marker.addEventListener('focus', () => updateBubble(marker));
+  marker.addEventListener('blur', () => { if (activeMarker === marker) hideBubble(); });
+  marker.addEventListener('click', event => { event.stopPropagation(); openAlbum(marker); });
   marker.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      updateBubble(marker);
+      openAlbum(marker);
     }
   });
 });
 canvas.addEventListener('click', event => {
   if (!event.target.closest('.map-marker') && !event.target.closest('#map-place-bubble')) {
-    bubble.hidden = true;
-    activeMarker = null;
+    hideBubble();
   }
 });
 viewport.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { bubble.hidden = true; activeMarker = null; }
+  if (event.key === 'Escape') hideBubble();
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
     event.preventDefault();
     const amount = 48;
@@ -224,3 +311,4 @@ viewport.addEventListener('keydown', event => {
 
 new ResizeObserver(fitScene).observe(viewport);
 fitScene();
+window.addEventListener('pageshow', restoreReturnMarker);
