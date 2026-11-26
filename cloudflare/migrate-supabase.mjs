@@ -128,7 +128,7 @@ async function main() {
       media.push({ id, key, type: oldItem.type, caption: oldItem.caption || "", contentType: contentType.split(";")[0] });
       console.log(`已搬运 ${fileNumber} 件：${row.title || "小窝回忆"}`);
     }
-    memories.push({ id: row.id || randomUUID(), title: row.title || "一段私藏", place: row.place || "", date: row.date || "", story: row.story || "", media });
+    memories.push({ id: row.id || randomUUID(), title: row.title || "一段私藏", place: row.place || "", date: row.date || "", story: row.story || "", category: row.category || "album", media });
   }
 
   const manifestPath = join(privateDir, "nest-index.json");

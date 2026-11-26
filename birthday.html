@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>A little surprise · COOO</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light}
+    body.birthday-page{min-height:100vh;margin:0;background:#f2eee5;color:#292a26;font-family:var(--sans,Arial,sans-serif)}
+    .birthday-page header{height:78px;padding:0 5vw;display:flex;align-items:center;border-bottom:1px solid #d9d8cc}
+    .birthday-page header>a.logo{font-size:40px;color:inherit;text-decoration:none}
+    .birthday-canvas{min-height:calc(100vh - 79px);display:grid;place-items:center;overflow:hidden;padding:0;box-sizing:border-box;background:#f2eee5}
+    .birthday-artboard{position:relative;width:min(100%,calc((100vh - 79px)*1.777));aspect-ratio:1672/941;animation:scene-arrive .9s cubic-bezier(.2,.7,.25,1) both}
+    .birthday-scene{display:block;width:100%;height:100%;object-fit:contain}
+    .birthday-envelope-trigger{position:absolute;left:75%;top:76%;z-index:2;width:clamp(72px,11vw,155px);aspect-ratio:1.5;padding:0;border:0;background:transparent;cursor:pointer;transform:rotate(-4deg);transition:transform .24s ease,filter .24s ease;filter:drop-shadow(0 5px 5px #40312935)}
+    .birthday-envelope-trigger:hover{transform:rotate(0) translateY(-5px) scale(1.06);filter:drop-shadow(0 9px 9px #40312938)}
+    .birthday-envelope-trigger:focus-visible{outline:2px solid #526c4d;outline-offset:5px;border-radius:12px}
+    .birthday-envelope-trigger img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;transition:transform .4s cubic-bezier(.2,.7,.25,1),opacity .32s ease}
+    .birthday-envelope-trigger::before{content:"";position:absolute;z-index:0;left:32%;top:12%;width:38%;height:60%;border-radius:3px;background:linear-gradient(110deg,#fffdf5,#f3eadb);box-shadow:0 1px 4px #54453335;transform:translateY(14%) scaleY(.5);opacity:0;transition:transform .4s ease,opacity .25s ease}
+    .birthday-envelope-trigger.is-opening img{transform:translateY(12px) scale(.9) rotate(4deg);opacity:.35}
+    .birthday-envelope-trigger.is-opening::before{transform:translateY(-28%) scaleY(1);opacity:1}
+    .birthday-box-trigger{position:absolute;left:17%;top:76%;z-index:10;display:block;visibility:visible;opacity:1;width:clamp(128px,18vw,240px);padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 8px 7px #40312955);transform:rotate(-2deg);transition:transform .22s ease,filter .22s ease}
+    .birthday-box-trigger:hover{transform:translateY(-5px) rotate(0) scale(1.06);filter:drop-shadow(0 10px 9px #40312938)}
+    .birthday-box-trigger:focus-visible{outline:2px solid #526c4d;outline-offset:4px;border-radius:8px}
+    .birthday-parcel-wrap{position:relative;display:block;width:100%;transform-origin:53% 62%;transition:transform .42s cubic-bezier(.2,.75,.25,1)}
+    .birthday-parcel-art{display:block;width:100%;height:auto}
+    .birthday-parcel-label{position:absolute;left:53%;top:62%;transform:translate(-50%,-50%) rotate(-2deg);color:#49392b;font:400 clamp(14px,1.35vw,20px)/1.1 "ZCOOL KuaiLe",cursive;white-space:nowrap;text-shadow:0 1px #fff8;pointer-events:none}
+    .birthday-box-trigger.is-opening .birthday-parcel-wrap{transform:translateY(-9px) rotate(-4deg)}
+    .unboxing-dialog{position:fixed;width:min(46vw,560px);max-width:none;padding:38px 46px 42px;border:1px solid #e5d8be;border-radius:24px;background:linear-gradient(145deg,#fff9e9,#f4e9c9);color:#394c3b;text-align:center;box-shadow:0 24px 80px #171a173d;overflow:visible}
+    .unboxing-dialog[open]{animation:letter-pop .42s cubic-bezier(.2,.75,.24,1) both}
+    .unboxing-dialog::backdrop{background:#24282486;backdrop-filter:blur(5px)}
+    .unboxing-dialog h2{margin:0;font:700 clamp(27px,4vw,45px)/1.15 Georgia,serif}
+    .unboxing-party{margin:0 0 12px;font-size:clamp(28px,4vw,44px);animation:party-bounce .75s ease-in-out infinite alternate}
+    .unboxing-close{position:absolute;right:13px;top:13px;width:34px;height:34px;border:1px solid #d9cfb9;border-radius:50%;background:#fffdf5;color:#455642;font:22px/1 var(--sans,Arial,sans-serif);cursor:pointer}
+    @keyframes party-bounce{to{transform:translateY(-5px) rotate(4deg)}}
+    .birthday-letter-dialog{position:fixed;width:min(54vw,760px);height:min(54vh,580px);max-width:none;max-height:none;padding:0;border:1px solid #dfd7c8;border-radius:18px;background:#f5f1e6;color:#292a26;box-shadow:0 24px 80px #171a173d;overflow:visible}
+    .birthday-letter-dialog[open]{animation:letter-pop .48s cubic-bezier(.2,.75,.24,1) both}
+    .birthday-letter-dialog::backdrop{background:#24282486;backdrop-filter:blur(5px)}
+    .birthday-letter-sheet{--letter-line:46px;--letter-inset:clamp(28px,3.4vw,48px);position:relative;box-sizing:border-box;width:100%;height:100%;padding:var(--letter-inset) clamp(28px,3.4vw,48px);overflow:auto;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--letter-line) - 1px),#d9d6ca calc(var(--letter-line) - 1px) var(--letter-line));background-size:100% var(--letter-line);background-position:0 var(--letter-inset);background-attachment:local;border-radius:inherit}
+    .birthday-letter-close{position:absolute;right:15px;top:13px;z-index:2;width:38px;height:38px;border:1px solid #d2cbbc;border-radius:50%;background:#fffdf5;color:#3e493d;font:24px/1 var(--sans,Arial,sans-serif);cursor:pointer}
+    .birthday-letter-heading{margin:0 36px var(--letter-line) 0;font:700 clamp(25px,3vw,40px)/var(--letter-line) Georgia,serif;color:#3e493d}
+    .birthday-letter-salutation{margin:0;color:#3e493d;font:700 clamp(25px,2.6vw,36px)/var(--letter-line) Georgia,serif}
+    .birthday-letter-copy{max-width:54ch;font:clamp(16px,1.65vw,20px)/var(--letter-line) Georgia,serif;white-space:pre-wrap}
+    .birthday-letter-note{margin:var(--letter-line) 0 0;color:#697464;font:italic 15px/var(--letter-line) Georgia,serif}
+    @keyframes letter-pop{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .birthday-audio-controls{position:fixed;left:clamp(16px,2.4vw,34px);bottom:clamp(16px,2.4vh,30px);z-index:5;display:flex;align-items:center;gap:12px;padding:9px 14px 9px 9px;border:1px solid #fff9;border-radius:999px;background:#f7f4e9db;box-shadow:0 5px 18px #292a2624;backdrop-filter:blur(8px)}
+    .birthday-cd{width:58px;height:58px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 18deg,#e6c97a,#d9e6c3,#94b6b5,#d5b5c5,#e6c97a);box-shadow:inset 0 0 0 1px #ffffffb0,0 2px 6px #292a2633}
+    .birthday-cd-disc{position:relative;width:88%;height:88%;border-radius:50%;background:radial-gradient(circle,#f7f4e9 0 8%,#90958a 8.5% 10%,transparent 10.5% 14%,#fff9 14.5% 15%,transparent 15.5%),repeating-radial-gradient(circle,#f4f2e9 0 1px,#c4c8bd 2px 3px,#e8e8df 4px 7px),conic-gradient(#e9d28e,#d6e7ce,#9bc5c3,#d6bfd4,#eed6ad,#e9d28e);box-shadow:inset 0 0 0 1px #fff9}
+    .birthday-cd-disc::after{content:"";position:absolute;inset:43%;border:1px solid #92978a;border-radius:50%;background:#f7f4e9;box-shadow:0 0 0 2px #ffffffa6}
+    .birthday-cd.is-playing .birthday-cd-disc{animation:cd-spin 2.8s linear infinite}
+    .birthday-audio-actions{display:flex;align-items:center;gap:7px}
+    .birthday-audio-button{width:38px;height:38px;display:grid;place-items:center;border:1px solid #c9cbbd;border-radius:50%;background:#fffdf4;color:#465c47;font:600 17px/1 var(--sans,Arial,sans-serif);cursor:pointer;transition:transform .18s ease,background .18s ease}
+    .birthday-audio-button:hover{transform:scale(1.07);background:#e8eddd}
+    .birthday-audio-button:focus-visible{outline:2px solid #526c4d;outline-offset:3px}
+    @keyframes cd-spin{to{transform:rotate(360deg)}}
+    @keyframes scene-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:600px){.birthday-page header{height:64px}.birthday-canvas{min-height:calc(100svh - 65px);align-content:start}.birthday-artboard{width:100%;height:auto}.birthday-envelope-trigger{left:74%;top:76%;width:clamp(68px,19vw,96px)}.birthday-box-trigger{left:13%;top:75%;width:clamp(108px,32vw,160px)}.birthday-parcel-label{font-size:clamp(12px,3.2vw,17px)}.birthday-audio-controls{gap:9px;padding:7px 11px 7px 7px}.birthday-cd{width:50px;height:50px}.birthday-audio-button{width:34px;height:34px}.birthday-letter-dialog{width:88vw;height:70svh;border-radius:14px}.birthday-letter-sheet{--letter-line:36px;--letter-inset:42px;padding:var(--letter-inset) 24px 28px;background-position:0 var(--letter-inset)}.birthday-letter-heading{font-size:28px}.birthday-letter-copy{font-size:17px}.unboxing-dialog{width:84vw;padding:34px 28px 32px;border-radius:18px}}
+    @media(prefers-reduced-motion:reduce){.birthday-artboard,.birthday-letter-dialog[open],.unboxing-dialog[open]{animation:none}.birthday-envelope-trigger,.birthday-envelope-trigger img,.birthday-envelope-trigger::before,.birthday-parcel-wrap{transition:none}.unboxing-party{animation:none}}
+  </style>
+  <script>
+    try{
+      const access=JSON.parse(sessionStorage.getItem('privateAlbumAccess')||'null');
+      if(!access||!Array.isArray(access.memories)||Date.now()>access.expiresAt){location.replace('nest.html');}
+    }catch{location.replace('nest.html');}
+  </script>
+</head>
+<body class="birthday-page">
+  <header><a class="logo" href="nest.html" target="_top">COOO</a></header>
+  <main class="birthday-canvas" aria-label="Birthday surprise">
+    <div class="birthday-artboard">
+      <img class="birthday-scene" src="media/COOO/birthday-surprise-collage.png" alt="Happy Birthday party banner with the number 2 on the left, a little girl clapping beside a cake, and the number 3 on the right" decoding="async">
+      <button class="birthday-envelope-trigger" id="birthday-envelope" type="button" aria-label="Open your birthday letter" aria-haspopup="dialog">
+        <img src="media/COOO/birthday-envelope-pink.png" alt="" decoding="async">
+      </button>
+      <button class="birthday-box-trigger" id="birthday-box" type="button" aria-label="Open the birthday package" aria-haspopup="dialog">
+        <span class="birthday-parcel-wrap">
+          <img class="birthday-parcel-art" src="media/COOO/birthday-parcel.png" alt="A kraft parcel tied with twine and decorated with a postage stamp">
+          <span class="birthday-parcel-label">To 圆园</span>
+        </span>
+      </button>
+    </div>
+  </main>
+  <dialog class="birthday-letter-dialog" id="birthday-letter" aria-labelledby="birthday-letter-heading">
+    <button class="birthday-letter-close" id="birthday-letter-close" type="button" aria-label="Close birthday letter">×</button>
+    <article class="birthday-letter-sheet">
+      <p class="birthday-letter-salutation">To 小宝！</p>
+      <div class="birthday-letter-copy">我的小宝今天23岁啦！生日快乐小宝！这是我们在一起之后第一次陪小宝过生日，虽然不在小宝的身边，不过我们还有不到一个月就要见面啦！理论上来说你又比我大了一岁！不过我们之间还是像过去一样小宝和小宝的关系嘻嘻，你永远是我的宝贝，我也永远是小宝的宝贝。
+新的一岁祝小宝生活上天天开心，学习上顺顺利利，爱情上和我天天幸福。小宝记住我永远是你的后盾！不开心了受欺负了就来找我，我们一起骂！月底就见面啦嘻嘻，超级无敌爱你嘻嘻。爱你好几辈子。</div>
+    </article>
+  </dialog>
+  <dialog class="unboxing-dialog" id="unboxing-dialog" aria-labelledby="unboxing-title">
+    <button class="unboxing-close" id="unboxing-close" type="button" aria-label="Close">×</button>
+    <p class="unboxing-party" aria-hidden="true">🎉 ✨ 📦</p>
+    <h2 id="unboxing-title">It's unboxing time!</h2>
+  </dialog>
+  <audio id="birthday-song" src="media/COOO/birthday-song.m4a" loop preload="auto"></audio>
+  <div class="birthday-audio-controls" aria-label="Birthday music controls">
+    <div class="birthday-cd" id="birthday-cd" aria-hidden="true"><div class="birthday-cd-disc"></div></div>
+    <div class="birthday-audio-actions">
+      <button class="birthday-audio-button" id="birthday-play-toggle" type="button" aria-label="Pause music" title="Pause music">Ⅱ</button>
+      <button class="birthday-audio-button" id="birthday-replay" type="button" aria-label="Replay song" title="Replay song">↻</button>
+    </div>
+    <span class="visually-hidden" id="birthday-audio-status" aria-live="polite"></span>
+  </div>
+  <script>
+    const birthdaySong=document.querySelector('#birthday-song');
+    const birthdayCd=document.querySelector('#birthday-cd');
+    const playToggle=document.querySelector('#birthday-play-toggle');
+    const replayButton=document.querySelector('#birthday-replay');
+    const audioStatus=document.querySelector('#birthday-audio-status');
+    const envelopeButton=document.querySelector('#birthday-envelope');
+    const letterDialog=document.querySelector('#birthday-letter');
+    const closeLetterButton=document.querySelector('#birthday-letter-close');
+    const birthdayBox=document.querySelector('#birthday-box');
+    const unboxingDialog=document.querySelector('#unboxing-dialog');
+    const unboxingClose=document.querySelector('#unboxing-close');
+    const syncBirthdayControls=()=>{
+      const playing=!birthdaySong.paused&&!birthdaySong.ended;
+      birthdayCd.classList.toggle('is-playing',playing);
+      playToggle.textContent=playing?'Ⅱ':'▶';
+      playToggle.setAttribute('aria-label',playing?'Pause music':'Play music');
+      playToggle.title=playing?'Pause music':'Play music';
+      audioStatus.textContent=playing?'Music playing':'Music paused';
+    };
+    playToggle.addEventListener('click',async()=>{
+      if(birthdaySong.paused){try{await birthdaySong.play();}catch{} }
+      else birthdaySong.pause();
+      syncBirthdayControls();
+    });
+    replayButton.addEventListener('click',async()=>{
+      birthdaySong.currentTime=0;
+      try{await birthdaySong.play();}catch{}
+      syncBirthdayControls();
+    });
+    ['playing','pause','ended'].forEach(event=>birthdaySong.addEventListener(event,syncBirthdayControls));
+    birthdaySong.play().catch(syncBirthdayControls);
+    syncBirthdayControls();
+    envelopeButton.addEventListener('click',()=>{
+      if(envelopeButton.disabled)return;
+      envelopeButton.disabled=true;
+      envelopeButton.classList.add('is-opening');
+      window.setTimeout(()=>{
+        letterDialog.showModal();
+        envelopeButton.classList.remove('is-opening');
+        envelopeButton.disabled=false;
+      },420);
+    });
+    closeLetterButton.addEventListener('click',()=>letterDialog.close());
+    letterDialog.addEventListener('click',event=>{if(event.target===letterDialog)letterDialog.close();});
+    birthdayBox.addEventListener('click',()=>{
+      if(birthdayBox.disabled)return;
+      birthdayBox.disabled=true;
+      birthdayBox.classList.add('is-opening');
+      window.setTimeout(()=>{
+        unboxingDialog.showModal();
+        birthdayBox.classList.remove('is-opening');
+        birthdayBox.disabled=false;
+      },400);
+    });
+    unboxingClose.addEventListener('click',()=>unboxingDialog.close());
+    unboxingDialog.addEventListener('click',event=>{if(event.target===unboxingDialog)unboxingDialog.close();});
+  </script>
+</body>
+</html>

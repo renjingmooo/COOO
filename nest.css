@@ -1,4 +1,4 @@
-.nest-page{min-height:100vh;background:#e9e8de}.nest-main{max-width:950px;margin:0 auto;padding:50px 7vw 90px}.nest-welcome{text-align:center;padding:20px 0 40px}.nest-welcome small,.private-head small{font-size:10px;letter-spacing:.2em;color:#777b70}.nest-welcome h1{font:500 42px var(--serif);margin:12px 0}.nest-welcome p,.nest-panel>p{font-size:13px;color:#73766d}.nest-panel{max-width:440px;margin:0 auto;padding:34px;background:#f7f4ed}.nest-panel h2{font:500 24px var(--serif);margin:0 0 8px}.nest-panel form{display:grid;gap:15px;margin-top:24px}.nest-panel label{font-size:11px;color:#666b60;display:grid;gap:7px}.nest-panel input{width:100%;border:1px solid #d8d3c9;padding:12px;font:14px var(--sans);background:#fff}.nest-panel button,#signout{border:0;background:#454f44;color:#fff;padding:13px;cursor:pointer;font:12px var(--sans)}.message{min-height:1.5em;color:#73766d;font-size:11px;line-height:1.7}.private-panel{padding-top:20px}.private-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cfcfc2;padding-bottom:20px}.private-head h2{font:500 28px var(--serif);margin:8px 0 0}.private-head #signout{background:transparent;border:1px solid #909487;color:#454f44;padding:9px 14px}.private-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.private-card{background:#f7f4ed;padding:12px}.private-card h3{font:500 18px var(--serif);margin:10px 0 4px}.private-card p{font-size:11px;color:#73766d;line-height:1.8}.private-media{display:grid;gap:8px}.private-media img,.private-media video{width:100%;max-height:65vh;object-fit:contain;background:#262925}.private-caption{font-size:10px;color:#73766d}.nest-page footer{border-top:1px solid #d1d1c6}@media(max-width:600px){.nest-main{padding:35px 6vw 65px}.nest-panel{padding:25px}.nest-welcome h1{font-size:35px}.private-grid{grid-template-columns:1fr}}
+.nest-page{min-height:100vh;background:#e9e8de}.nest-main{max-width:950px;margin:0 auto;padding:50px 7vw 90px}.nest-welcome{text-align:center;padding:20px 0 40px}.nest-welcome small,.private-head small{font-size:10px;letter-spacing:.2em;color:#777b70}.nest-welcome h1{font:500 42px var(--serif);margin:12px 0}.nest-welcome p,.nest-panel>p{font-size:13px;color:#73766d}.nest-panel{max-width:440px;margin:0 auto;padding:34px;background:#f7f4ed}.nest-panel h2{font:500 24px var(--serif);margin:0 0 8px}.nest-panel form{display:grid;gap:15px;margin-top:24px}.nest-panel label{font-size:11px;color:#666b60;display:grid;gap:7px}.nest-panel input{width:100%;border:1px solid #d8d3c9;padding:12px;font:14px var(--sans);background:#fff}.nest-panel button,#signout{border:0;background:#454f44;color:#fff;padding:13px;cursor:pointer;font:12px var(--sans)}.message{min-height:1.5em;color:#73766d;font-size:11px;line-height:1.7}.private-panel{padding-top:20px}.private-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:0}.private-head h2{font:500 28px var(--serif);margin:8px 0 0}.private-head #signout{background:transparent;border:1px solid #909487;color:#454f44;padding:9px 14px}.private-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.private-card{background:#f7f4ed;padding:12px}.private-card h3{font:500 18px var(--serif);margin:10px 0 4px}.private-card p{font-size:11px;color:#73766d;line-height:1.8}.private-media{display:grid;gap:8px}.private-media img,.private-media video{width:100%;max-height:65vh;object-fit:contain;background:#262925}.private-caption{font-size:10px;color:#73766d}.nest-page footer{border-top:1px solid #d1d1c6}@media(max-width:600px){.nest-main{padding:35px 6vw 65px}.nest-panel{padding:25px}.nest-welcome h1{font-size:35px}.private-grid{grid-template-columns:1fr}}
 
 
 /* 小窝回忆按年份、月份浏览 */
@@ -37,3 +37,119 @@
 /* “Only for us”采用首页 COOO 标题同款字形 */
 .private-head .private-title{margin:0;color:var(--ink);font:700 40px/1 "Zuume Cut",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em}
 @media(max-width:600px){.private-head .private-title{font-size:34px}}
+
+/* Private memories use album cards with a single cover image. */
+.private-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.private-card{padding:12px}
+.private-card-top{min-height:44px;margin-bottom:10px}
+.private-card-top h4{font:500 16px/1.45 var(--sans)}
+.private-album-cover{position:relative;display:block;width:100%;aspect-ratio:1.18;padding:0;border:0;border-radius:5px;overflow:hidden;background:#dcded2;color:#fff;text-align:left;cursor:pointer}
+.private-album-cover>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.private-album-cover:hover>img,.private-album-cover:focus-visible>img{transform:scale(1.035)}
+.private-album-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#17201988);pointer-events:none}
+.private-album-count,.private-album-open{position:absolute;z-index:1;bottom:10px;padding:7px 9px;background:#f7f4ede8;color:#343a32;font:600 9px var(--sans);letter-spacing:.04em}
+.private-album-count{right:10px}
+.private-album-open{left:10px}
+.private-album-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#596454;font:700 19px "Zuume Cut",Impact,"Arial Narrow",sans-serif}
+.private-lightbox{display:none;place-items:center}
+.private-lightbox[open]{display:grid}
+.private-lightbox-stage{display:grid;place-items:center;width:100%;height:100%;min-height:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.private-lightbox-stage img,.private-lightbox-stage video{display:block;max-width:calc(94vw - 120px);max-height:calc(90vh - 140px);width:auto;height:auto;object-fit:contain;background:transparent}
+.private-lightbox figure{min-width:0}
+.private-lightbox figure figcaption{max-width:80%;overflow-wrap:anywhere}
+.private-lightbox-count{color:#e5e5da;font:11px var(--sans);letter-spacing:.08em}
+.private-lightbox-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:40px;height:40px;transform:translateY(-50%);border:1px solid #f7f4ed66;border-radius:50%;background:#f7f4edee;color:#354033;font:22px/1 var(--sans);cursor:pointer}
+.private-lightbox-arrow.is-prev{left:12px}
+.private-lightbox-arrow.is-next{right:12px}
+.private-lightbox-arrow:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.private-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.private-grid{grid-template-columns:1fr}.private-lightbox{padding:48px 48px 18px}.private-lightbox-stage img,.private-lightbox-stage video{max-width:calc(94vw - 112px);max-height:calc(90vh - 130px)}.private-lightbox-arrow{width:34px;height:34px}.private-lightbox-arrow.is-prev{left:7px}.private-lightbox-arrow.is-next{right:7px}}
+@media(prefers-reduced-motion:reduce){.private-album-cover>img{transition:none}}
+
+/* Match the shared homepage's horizontal timeline cards inside the nest. */
+.private-month{padding-top:16px}
+.private-carousel{margin:0}
+.private-grid{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,31vw);grid-template-columns:none;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 4px 22px;scroll-snap-type:x mandatory;scrollbar-color:#b8bca9 transparent;scrollbar-width:thin}
+.private-card.card{min-width:0;padding:27px 0 0;border:0;border-radius:0;background:transparent;scroll-snap-align:start}
+.private-card.journey-card::before{background:#275f3e}
+.private-card .journey-stamp{min-height:0;margin-bottom:10px}
+.private-card .journey-stamp span{font:500 14px/1.4 "DM Sans","Noto Serif SC",sans-serif;letter-spacing:.03em}
+.private-album-cover.photo{display:block;width:100%;aspect-ratio:1.18;padding:0;border:0;border-radius:0;overflow:hidden;background:#dedbcf;text-align:left;cursor:pointer}
+.private-album-cover.photo:after{content:none}
+.private-album-cover.photo>img{display:block;width:100%;height:100%;aspect-ratio:1.18;object-fit:cover;transition:transform .3s}
+.private-card:hover .private-album-cover.photo>img{transform:scale(1.02)}
+.private-card .journey-copy{padding:13px 1px 0}
+.private-card .journey-copy h3{font:500 18px/1.4 var(--sans)}
+.private-card .journey-kind{white-space:nowrap}
+.private-card .private-story{margin:5px 1px 0}
+@media(max-width:700px){.private-grid{grid-auto-columns:minmax(230px,78vw);gap:18px;padding-bottom:18px}.private-card .private-album-cover.photo,.private-card .private-album-cover.photo>img{aspect-ratio:1.08}.private-card .journey-copy h3{font-size:16px}}
+.private-album-cover.photo>b{color:#282b27}
+
+/* The private albums keep the horizontal card rail without timeline decoration. */
+.private-grid.journey-track::before{display:none}
+.private-card.journey-card{padding-top:0}
+.private-card.journey-card::before{display:none}
+
+.private-year-nav{padding:12px 0 0 8px}
+.private-year{padding-top:0}
+.private-year-heading{margin:10px 0 8px;padding-bottom:4px}
+.private-year-nav{margin:0}
+.private-year-nav{margin:0!important;padding:0 0 0 8px!important;line-height:1}
+.private-year{padding-top:0}
+.private-year-heading{margin:0 0 6px;padding-bottom:4px}
+.private-year{padding-top:0}
+.nest-header-actions{display:flex;align-items:center;gap:18px}
+.nest-header-actions>a{font-size:11px;color:var(--ink);text-decoration:none}
+.nest-header-actions #signout{border:1px solid #909487;background:transparent;color:#454f44;padding:8px 12px;cursor:pointer;font:12px var(--sans)}
+@media(max-width:600px){.nest-header-actions{gap:10px}.nest-header-actions>a{font-size:10px}.nest-header-actions #signout{padding:7px 9px;font-size:10px}}
+/* Match the smaller album-card scale shown in the reference. */
+.private-grid{grid-auto-columns:minmax(220px,20vw)}
+@media(max-width:700px){.private-grid{grid-auto-columns:minmax(200px,55vw)}}
+
+/* Tighten the nest layout so the title, year filter, and albums sit closer together. */
+.nest-main{padding-top:18px}
+.nest-welcome{padding:0 0 8px}
+.nest-welcome h1{margin:8px 0}
+.private-panel{padding-top:0}
+#private-message:empty{display:none}
+.private-year-nav{padding:0 0 0 8px!important;margin:0!important}
+.private-month{padding-top:8px}
+.private-grid{padding-top:0}
+@media(max-width:600px){.nest-main{padding-top:14px}.nest-welcome{padding-bottom:6px}}
+.private-year-nav{display:flex;align-items:center;gap:8px}
+.nest-page footer .nest-footer-note{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.nest-page footer .nest-footer-note small{display:block;font-size:9px;letter-spacing:.12em;color:#777b70}
+.nest-footer-note span{font:11px var(--sans);color:#596454}
+@media(max-width:700px){.nest-page footer{height:auto;min-height:62px;padding-top:10px;padding-bottom:10px}.nest-page footer .nest-footer-note{max-width:62%;gap:3px}.nest-page footer .nest-footer-note small{font-size:8px}.nest-footer-note span{font-size:10px}}
+.private-special-rail{margin:12px 0 0}
+.special-egg-card{display:grid;place-items:center;width:min(20vw,300px);min-width:220px;aspect-ratio:1.18;padding:5px;border:0;border-radius:0;background:transparent}
+.special-egg-card img.special-egg-image{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:transparent;transition:none}.special-egg-card:hover img.special-egg-image{transform:none}
+@media(max-width:700px){.special-egg-card{width:55vw;min-width:200px;max-width:280px}}
+
+/* Birthday egg: shake, reveal a crack, then open into the surprise page. */
+.special-egg-card{position:relative;top:42px;margin-bottom:42px;overflow:visible}
+.special-egg-card::before{display:none}
+.special-egg-trigger{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;isolation:isolate;touch-action:manipulation}
+.special-egg-trigger:focus-visible{outline:2px solid #526c4d;outline-offset:5px;border-radius:10px}
+.special-egg-trigger:disabled{cursor:default}
+.special-egg-image{position:relative;z-index:1}
+.egg-half{position:absolute;inset:0;z-index:2;display:block;opacity:0;pointer-events:none;transition:transform .86s cubic-bezier(.2,.72,.25,1),opacity .72s ease;will-change:transform,opacity}
+.egg-half img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+.egg-half-top{clip-path:polygon(0 0,100% 0,100% 45%,90% 45%,84% 46%,79% 49%,74% 45%,69% 51%,64% 47%,59% 52%,54% 45%,49% 49%,44% 44%,39% 51%,34% 47%,29% 54%,23% 51%,17% 54%,10% 55%,0 55%)}
+.egg-half-bottom{clip-path:polygon(0 55%,10% 55%,17% 54%,23% 51%,29% 54%,34% 47%,39% 51%,44% 44%,49% 49%,54% 45%,59% 52%,64% 47%,69% 51%,74% 45%,79% 49%,84% 46%,90% 45%,100% 45%,100% 100%,0 100%)}
+.egg-crack-line{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:hidden;opacity:0;pointer-events:none;-webkit-mask-image:url("media/COOO/special-egg.png?v=2");mask-image:url("media/COOO/special-egg.png?v=2");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;mask-mode:alpha}
+.egg-crack-line path{fill:none;stroke:#80694f;stroke-width:.62;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 1px 1px #fff9)}
+.egg-opening-glow{position:absolute;inset:22%;z-index:0;border-radius:50%;background:radial-gradient(circle,#fff8c9 0,rgba(255,240,174,.72) 34%,transparent 72%);opacity:0;transform:scale(.35);pointer-events:none}
+.special-egg-trigger.is-shaking{animation:egg-shake .82s ease-in-out}
+.special-egg-trigger.is-cracking .special-egg-base{opacity:0;transition:opacity .14s ease}
+.special-egg-trigger.is-cracking .egg-half{opacity:1}
+.special-egg-trigger.is-cracking .egg-crack-line{opacity:1}
+.special-egg-trigger.is-cracking .egg-crack-line path{animation:egg-crack-draw .78s ease forwards}
+.special-egg-trigger.is-opening .egg-half-top{transform:translate(-10px,-38px) rotate(-7deg) scale(.96)}
+.special-egg-trigger.is-opening .egg-half-bottom{transform:translate(12px,40px) rotate(7deg) scale(.96)}
+.special-egg-trigger.is-opening .egg-crack-line{opacity:0;transition:opacity .18s ease}
+.special-egg-trigger.is-opening .egg-opening-glow{animation:egg-glow .82s ease-out forwards}
+@keyframes egg-shake{0%,100%{transform:rotate(0) translateX(0)}12%{transform:rotate(-5deg) translateX(-4px)}24%{transform:rotate(6deg) translateX(4px)}36%{transform:rotate(-7deg) translateX(-5px)}48%{transform:rotate(7deg) translateX(5px)}60%{transform:rotate(-5deg) translateX(-3px)}72%{transform:rotate(4deg) translateX(3px)}84%{transform:rotate(-2deg)}}
+@keyframes egg-crack-draw{to{stroke-dashoffset:0}}
+@keyframes egg-glow{0%{opacity:0;transform:scale(.35)}35%{opacity:.92;transform:scale(1.15)}100%{opacity:0;transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.special-egg-trigger.is-shaking{animation-duration:.25s}.egg-half{transition-duration:.25s}.special-egg-trigger.is-cracking .egg-crack-line path{animation-duration:.25s}.special-egg-trigger.is-opening .egg-opening-glow{animation-duration:.25s}}

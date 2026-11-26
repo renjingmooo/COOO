@@ -92,6 +92,7 @@ async function unlock(request, env, origin) {
     place: memory.place,
     date: memory.date,
     story: memory.story,
+    category: memory.category || "album",
     media: (memory.media || []).filter((item) => item.id && item.key && ["image", "video"].includes(item.type)).map((item) => ({
       type: item.type,
       caption: item.caption || "",

@@ -31,9 +31,9 @@ layer.innerHTML = places.map(place => {
   const [longitude, latitude] = place.coordinates;
   const x = ((((Number(longitude) - 160 + 180) % 360 + 360) % 360) / 360 * 1000).toFixed(2);
   const y = ((90 - Number(latitude)) / 180 * 500).toFixed(2);
-  const name = escapeHTML(place.name || place.place || '旅行地点');
+  const name = escapeHTML(place.name || place.place || 'Travel destination');
   const albumId = escapeHTML(place.albumId || '');
-  const label = place.albumId ? `${name}，点击打开相册` : `显示${name}`;
+  const label = place.albumId ? `${name}, click to open album` : `Show ${name}`;
   return [-2, -1, 0, 1, 2].map(copy => `<g class="map-marker ${place.type === 'together' ? 'is-together' : 'is-solo'} ${place.albumId ? 'has-album' : ''} ${copy ? 'is-wrap-copy' : ''}" tabindex="${copy ? '-1' : '0'}" ${copy ? 'aria-hidden="true"' : 'role="button" aria-label="' + label + '"'} data-copy="${copy}" data-name="${name}" data-album-id="${albumId}" data-x="${x}" data-y="${y}"><circle class="map-marker-hit" r="13" fill="#000" fill-opacity="0"/><circle class="map-dot" r="3.2"/></g>`).join('');
 }).join('');
 empty.hidden = places.length > 0;
@@ -158,7 +158,10 @@ function zoomAt(nextScale, point) {
 function updateBubble(marker) {
   if (scale < 2) return;
   activeMarker = marker;
-  bubble.innerHTML = `<span>${escapeHTML(marker.dataset.name)}</span>${marker.dataset.albumId ? '<small class="map-place-action">点击圆点打开相册</small>' : ''}`;
+  const album = marker.dataset.albumId && (window.MEMORIES || []).find(memory => memory.id === marker.dataset.albumId);
+  const previews = (album?.media || []).filter(item => item.type === 'image' && (item.url || item.src)).slice(0, 4);
+  const previewMarkup = previews.length ? `<div class="map-place-preview" aria-label="Album photo preview">${previews.map((item, index) => `<img src="${escapeHTML(item.url || item.src)}" alt="${escapeHTML(marker.dataset.name)} — photo ${index + 1}" loading="lazy" decoding="async">`).join('')}</div>` : '';
+  bubble.innerHTML = `<span>${escapeHTML(marker.dataset.name)}</span>${previewMarkup}${marker.dataset.albumId ? '<small class="map-place-action">Click the dot to open the album</small>' : ''}`;
   bubble.hidden = false;
   positionBubble();
 }
