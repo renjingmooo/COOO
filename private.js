@@ -99,6 +99,7 @@ document.querySelector('#signout').addEventListener('click',()=>{sessionStorage.
 const eggTrigger=document.querySelector('.special-egg-trigger');
 if(eggTrigger){
   let birthdayFrame=null;
+  let birthdayPreloads=[];
   const resetEgg=()=>{
     eggTrigger.disabled=false;
     eggTrigger.classList.remove('is-shaking','is-cracking','is-opening');
@@ -115,6 +116,17 @@ if(eggTrigger){
   eggTrigger.addEventListener('click',()=>{
     if(eggTrigger.disabled)return;
     eggTrigger.disabled=true;
+    birthdayPreloads=[
+      ['media/COOO/birthday-surprise-collage.jpg','high'],
+      ['media/COOO/birthday-envelope-pink.png','low'],
+      ['media/COOO/birthday-parcel-small.png','low']
+    ].map(([src,priority])=>{
+      const image=new Image();
+      image.fetchPriority=priority;
+      image.decoding='async';
+      image.src=src;
+      return image;
+    });
     eggTrigger.classList.add('is-shaking');
     window.setTimeout(()=>{
       eggTrigger.classList.remove('is-shaking');
@@ -126,7 +138,7 @@ if(eggTrigger){
       birthdayFrame=document.createElement('iframe');
       birthdayFrame.title='Birthday surprise';
       birthdayFrame.allow='autoplay';
-      birthdayFrame.src='birthday.html?surprise=15';
+      birthdayFrame.src='birthday.html?surprise=16';
       birthdayFrame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#f2eee5';
       document.body.append(birthdayFrame);
     },2850);

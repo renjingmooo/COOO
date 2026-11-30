@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>A little surprise · COOO</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/COOO/birthday-surprise-collage.jpg" fetchpriority="high">
   <style>
-    :root{color-scheme:light}
+    :root{color-scheme:light;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
     body.birthday-page{min-height:100vh;margin:0;background:#f2eee5;color:#292a26;font-family:var(--sans,Arial,sans-serif)}
+    .birthday-page .logo{font:700 40px/1 "Zuume Cut",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em;color:inherit;text-decoration:none}
+    .birthday-page .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .birthday-page header{height:78px;padding:0 5vw;display:flex;align-items:center;border-bottom:1px solid #d9d8cc}
     .birthday-page header>a.logo{font-size:40px;color:inherit;text-decoration:none}
     .birthday-canvas{min-height:calc(100vh - 79px);display:grid;place-items:center;overflow:hidden;padding:0;box-sizing:border-box;background:#f2eee5}
-    .birthday-artboard{position:relative;width:min(100%,calc((100vh - 79px)*1.777));aspect-ratio:1672/941;animation:scene-arrive .9s cubic-bezier(.2,.7,.25,1) both}
+    .birthday-artboard{position:relative;width:min(100%,calc((100vh - 79px)*1.777));aspect-ratio:1672/941}
     .birthday-scene{display:block;width:100%;height:100%;object-fit:contain}
     .birthday-envelope-trigger{position:absolute;left:75%;top:76%;z-index:2;width:clamp(72px,11vw,155px);aspect-ratio:1.5;padding:0;border:0;background:transparent;cursor:pointer;transform:rotate(-4deg);transition:transform .24s ease,filter .24s ease;filter:drop-shadow(0 5px 5px #40312935)}
     .birthday-envelope-trigger:hover{transform:rotate(0) translateY(-5px) scale(1.06);filter:drop-shadow(0 9px 9px #40312938)}
@@ -29,7 +29,7 @@
     .birthday-box-trigger:focus-visible{outline:2px solid #526c4d;outline-offset:4px;border-radius:8px}
     .birthday-parcel-wrap{position:relative;display:block;width:100%;transform-origin:53% 62%;transition:transform .42s cubic-bezier(.2,.75,.25,1)}
     .birthday-parcel-art{display:block;width:100%;height:auto}
-    .birthday-parcel-label{position:absolute;left:53%;top:62%;transform:translate(-50%,-50%) rotate(-2deg);color:#49392b;font:400 clamp(14px,1.35vw,20px)/1.1 "ZCOOL KuaiLe",cursive;white-space:nowrap;text-shadow:0 1px #fff8;pointer-events:none}
+    .birthday-parcel-label{position:absolute;left:53%;top:62%;transform:translate(-50%,-50%) rotate(-2deg);color:#49392b;font:400 clamp(14px,1.35vw,20px)/1.1 "Kaiti SC","STKaiti","KaiTi",cursive;white-space:nowrap;text-shadow:0 1px #fff8;pointer-events:none}
     .birthday-box-trigger.is-opening .birthday-parcel-wrap{transform:translateY(-9px) rotate(-4deg)}
     .unboxing-dialog{position:fixed;width:min(46vw,560px);max-width:none;padding:38px 46px 42px;border:1px solid #e5d8be;border-radius:24px;background:linear-gradient(145deg,#fff9e9,#f4e9c9);color:#394c3b;text-align:center;box-shadow:0 24px 80px #171a173d;overflow:visible}
     .unboxing-dialog[open]{animation:letter-pop .42s cubic-bezier(.2,.75,.24,1) both}
@@ -58,9 +58,8 @@
     .birthday-audio-button:hover{transform:scale(1.07);background:#e8eddd}
     .birthday-audio-button:focus-visible{outline:2px solid #526c4d;outline-offset:3px}
     @keyframes cd-spin{to{transform:rotate(360deg)}}
-    @keyframes scene-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:600px){.birthday-page header{height:64px}.birthday-canvas{min-height:calc(100svh - 65px);align-content:start}.birthday-artboard{width:100%;height:auto}.birthday-envelope-trigger{left:74%;top:76%;width:clamp(68px,19vw,96px)}.birthday-box-trigger{left:13%;top:75%;width:clamp(108px,32vw,160px)}.birthday-parcel-label{font-size:clamp(12px,3.2vw,17px)}.birthday-audio-controls{gap:9px;padding:7px 11px 7px 7px}.birthday-cd{width:50px;height:50px}.birthday-audio-button{width:34px;height:34px}.birthday-letter-dialog{width:88vw;height:70svh;border-radius:14px}.birthday-letter-sheet{--letter-line:36px;--letter-inset:42px;padding:var(--letter-inset) 24px 28px;background-position:0 var(--letter-inset)}.birthday-letter-heading{font-size:28px}.birthday-letter-copy{font-size:17px}.unboxing-dialog{width:84vw;padding:34px 28px 32px;border-radius:18px}}
-    @media(prefers-reduced-motion:reduce){.birthday-artboard,.birthday-letter-dialog[open],.unboxing-dialog[open]{animation:none}.birthday-envelope-trigger,.birthday-envelope-trigger img,.birthday-envelope-trigger::before,.birthday-parcel-wrap{transition:none}.unboxing-party{animation:none}}
+    @media(prefers-reduced-motion:reduce){.birthday-letter-dialog[open],.unboxing-dialog[open]{animation:none}.birthday-envelope-trigger,.birthday-envelope-trigger img,.birthday-envelope-trigger::before,.birthday-parcel-wrap{transition:none}.unboxing-party{animation:none}}
   </style>
   <script>
     try{
@@ -73,13 +72,13 @@
   <header><a class="logo" href="nest.html" target="_top">COOO</a></header>
   <main class="birthday-canvas" aria-label="Birthday surprise">
     <div class="birthday-artboard">
-      <img class="birthday-scene" src="media/COOO/birthday-surprise-collage.png" alt="Happy Birthday party banner with the number 2 on the left, a little girl clapping beside a cake, and the number 3 on the right" decoding="async">
+      <img class="birthday-scene" src="media/COOO/birthday-surprise-collage.jpg" alt="Happy Birthday party banner with the number 2 on the left, a little girl clapping beside a cake, and the number 3 on the right" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
       <button class="birthday-envelope-trigger" id="birthday-envelope" type="button" aria-label="Open your birthday letter" aria-haspopup="dialog">
-        <img src="media/COOO/birthday-envelope-pink.png" alt="" decoding="async">
+        <img src="media/COOO/birthday-envelope-pink.png" alt="" loading="eager" fetchpriority="low" decoding="async">
       </button>
       <button class="birthday-box-trigger" id="birthday-box" type="button" aria-label="Open the birthday package" aria-haspopup="dialog">
         <span class="birthday-parcel-wrap">
-          <img class="birthday-parcel-art" src="media/COOO/birthday-parcel.png" alt="A kraft parcel tied with twine and decorated with a postage stamp">
+          <img class="birthday-parcel-art" src="media/COOO/birthday-parcel-small.png" alt="A kraft parcel tied with twine and decorated with a postage stamp" width="768" height="512" loading="eager" fetchpriority="low" decoding="async">
           <span class="birthday-parcel-label">To 圆园</span>
         </span>
       </button>
@@ -98,7 +97,7 @@
     <p class="unboxing-party" aria-hidden="true">🎉 ✨ 📦</p>
     <h2 id="unboxing-title">It's unboxing time!</h2>
   </dialog>
-  <audio id="birthday-song" src="media/COOO/birthday-song.m4a" loop preload="auto"></audio>
+  <audio id="birthday-song" src="media/COOO/birthday-song.m4a" loop preload="none"></audio>
   <div class="birthday-audio-controls" aria-label="Birthday music controls">
     <div class="birthday-cd" id="birthday-cd" aria-hidden="true"><div class="birthday-cd-disc"></div></div>
     <div class="birthday-audio-actions">
@@ -138,7 +137,13 @@
       syncBirthdayControls();
     });
     ['playing','pause','ended'].forEach(event=>birthdaySong.addEventListener(event,syncBirthdayControls));
-    birthdaySong.play().catch(syncBirthdayControls);
+    const birthdayScene=document.querySelector('.birthday-scene');
+    const startBirthdaySong=()=>birthdaySong.play().catch(syncBirthdayControls);
+    if(birthdayScene.complete&&birthdayScene.naturalWidth)startBirthdaySong();
+    else{
+      birthdayScene.addEventListener('load',startBirthdaySong,{once:true});
+      birthdayScene.addEventListener('error',startBirthdaySong,{once:true});
+    }
     syncBirthdayControls();
     envelopeButton.addEventListener('click',()=>{
       if(envelopeButton.disabled)return;
